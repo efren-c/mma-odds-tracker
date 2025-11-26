@@ -45,7 +45,7 @@ const normalizeEvent = (event: MMAEvent): NormalizedEvent => {
     // 2. Inject Mock Data for Mexican Bookmakers (since API doesn't have them)
     // We simulate slight variations from the "real" odds or just random realistic MMA odds
     // American odds are integers, e.g., -150, +130.
-    const baseHome = oddsMap['bet365']?.home || (Math.random() > 0.5 ? Math.floor(Math.random() * 400) + 100 : -Math.floor(Math.random() * 400) - 100);
+    const baseHome = oddsMap['bet365']?.home || (Math.random() > 0.5 ? Math.floor(Math.random() * 300) + 100 : -Math.floor(Math.random() * 300) - 100);
     const baseAway = oddsMap['bet365']?.away || (baseHome > 0 ? -baseHome - 20 : -baseHome + 20); // Simple correlation
 
     BOOKMAKERS_CONFIG.forEach((bm) => {

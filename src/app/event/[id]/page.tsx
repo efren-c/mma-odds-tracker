@@ -102,9 +102,9 @@ export default function EventPage({ params }: { params: { id: string } }) {
                             className="text-white text-center hover:text-red-500 transition-colors cursor-pointer flex items-center justify-center gap-2 group order-1"
                         >
                             {event.fighters.home}
-                            <ExternalLink className="w-5 h-5 opacity-50 group-hover:opacity-100 transition-opacity" />
+                            <ExternalLink className="w-5 h-5 opacity-60 group-hover:opacity-100 transition-opacity" />
                         </a>
-                        <span className="text-zinc-600 text-2xl md:text-3xl font-sans font-light whitespace-nowrap order-2">vs</span>
+                        <span className="text-zinc-500 text-2xl md:text-3xl font-sans font-bold whitespace-nowrap order-2">vs</span>
                         <a
                             href={getUFCProfileUrl(event.fighters.away)}
                             target="_blank"
@@ -112,7 +112,7 @@ export default function EventPage({ params }: { params: { id: string } }) {
                             className="text-white text-center hover:text-red-500 transition-colors cursor-pointer flex items-center justify-center gap-2 group order-3"
                         >
                             {event.fighters.away}
-                            <ExternalLink className="w-5 h-5 opacity-50 group-hover:opacity-100 transition-opacity" />
+                            <ExternalLink className="w-5 h-5 opacity-60 group-hover:opacity-100 transition-opacity" />
                         </a>
                     </h1>
                 </div>
@@ -210,6 +210,9 @@ export default function EventPage({ params }: { params: { id: string } }) {
                             );
                         })}
                     </div>
+                </div>
+                <div className="hidden md:flex col-span-12 justify-end mt-1 text-[12px] text-zinc-400 font-mono items-center gap-1">
+                    *Odds are subject to change
                 </div>
             </div>
         </div>

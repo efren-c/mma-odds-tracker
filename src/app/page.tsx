@@ -54,12 +54,12 @@ export default function Home() {
             <div className="fixed inset-0 z-0 pointer-events-none hidden lg:block">
                 <div className="absolute left-0 top-0 bottom-0 w-1/3 bg-[url('/images/fighter-left.jpg')] bg-cover bg-center opacity-40 mask-image-gradient-r" />
                 <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-[url('/images/fighter-right.jpg')] bg-cover bg-center opacity-40 mask-image-gradient-l" />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/90" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/80" />
             </div>
 
             <div className="relative z-10 max-w-6xl mx-auto p-8">
                 <header className="mb-16 text-center">
-                    <h1 className="text-7xl md:text-9xl font-anton mb-4 text-transparent bg-clip-text bg-gradient-to-b from-white to-slate-400 uppercase tracking-wider drop-shadow-2xl">
+                    <h1 onClick={handleBack} className="text-7xl md:text-9xl font-anton mb-4 text-transparent bg-clip-text bg-gradient-to-b from-white to-slate-400 uppercase tracking-wider drop-shadow-2xl cursor-pointer">
                         FIGHT ODDS MX
                     </h1>
                     <p className="text-slate-300 text-xl max-w-2xl mx-auto font-light tracking-wide">
