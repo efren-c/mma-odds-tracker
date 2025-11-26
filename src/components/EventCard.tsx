@@ -1,6 +1,6 @@
 import { NormalizedEvent } from '@/types';
 import { format } from 'date-fns';
-import { Calendar, Trophy } from 'lucide-react';
+import { Calendar, Swords } from 'lucide-react';
 import Link from 'next/link';
 
 interface EventCardProps {
@@ -16,7 +16,7 @@ export default function EventCard({ event }: EventCardProps) {
                 <div className="relative z-10">
                     <div className="flex items-center justify-between mb-6">
                         <span className="inline-flex items-center px-3 py-1 text-xs font-bold bg-red-600/10 text-red-500 border border-red-600/20 uppercase tracking-wider">
-                            <Trophy className="w-3 h-3 mr-2" />
+                            <Swords className="w-3 h-3 mr-2" />
                             UFC / MMA
                         </span>
                         <span className="flex items-center text-xs text-zinc-400 font-medium uppercase">

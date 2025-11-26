@@ -37,7 +37,7 @@ const normalizeEvent = (event: MMAEvent): NormalizedEvent => {
 
             // Map API bookmaker keys to our internal IDs if possible
             // The Odds API keys: 'bet365', 'unibet', etc.
-            if (bm.key === 'bet365') oddsMap['bet365'] = { home, away };
+            if (bm.key === 'bet365') oddsMap['bet365'] = { home, away, last_update: bm.last_update };
             // Add others if they match or map them
         }
     });
@@ -55,6 +55,7 @@ const normalizeEvent = (event: MMAEvent): NormalizedEvent => {
             oddsMap[bm.id] = {
                 home: Math.round(baseHome + variance),
                 away: Math.round(baseAway - variance),
+                last_update: new Date().toISOString(),
             };
         }
     });

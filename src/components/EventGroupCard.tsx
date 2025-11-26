@@ -1,5 +1,5 @@
 import { NormalizedEvent } from '@/types';
-import { CalendarDays, Trophy } from 'lucide-react';
+import { CalendarDays, Swords } from 'lucide-react';
 
 interface EventGroupCardProps {
     date: string;
@@ -11,7 +11,7 @@ export default function EventGroupCard({ date, events, onClick }: EventGroupCard
     // Format date for display (e.g., "Saturday, Dec 07")
     const dateObj = new Date(date);
     const formattedDate = dateObj.toLocaleDateString('en-US', {
-        weekday: 'long',
+        /* weekday: 'short', */
         month: 'short',
         day: 'numeric',
         year: 'numeric'
@@ -25,7 +25,7 @@ export default function EventGroupCard({ date, events, onClick }: EventGroupCard
             className="bg-zinc-900 border-l-4 border-l-red-600 border-y border-r border-zinc-800 p-6 cursor-pointer hover:bg-zinc-800 transition-all group h-full flex flex-col relative overflow-hidden"
         >
             <div className="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-20 transition-opacity">
-                <Trophy className="w-24 h-24 text-white" />
+                <Swords className="w-24 h-24 text-white" />
             </div>
 
             <div className="relative z-10">
@@ -34,14 +34,14 @@ export default function EventGroupCard({ date, events, onClick }: EventGroupCard
                         <CalendarDays className="w-5 h-5" />
                         <span className="font-anton text-lg tracking-wide text-white uppercase">{formattedDate}</span>
                     </div>
-                    <div className="bg-zinc-800 px-3 py-1 text-xs font-bold text-zinc-400 uppercase tracking-wider border border-zinc-700 group-hover:border-red-600/50 transition-colors whitespace-nowrap">
+                    {/* <div className="bg-zinc-800 px-3 py-1 text-xs font-bold text-zinc-400 uppercase tracking-wider border border-zinc-700 group-hover:border-red-600/50 transition-colors whitespace-nowrap">
                         {events.length} Fights
-                    </div>
+                    </div> */}
                 </div>
 
                 <div className="space-y-4">
                     <div className="flex items-start gap-3 text-white">
-                        <Trophy className="w-5 h-5 text-yellow-500 mt-1 flex-shrink-0" />
+                        {/* <Swords className="w-5 h-5 text-yellow-500 mt-1 flex-shrink-0" /> */}
                         <div className="text-center flex-1">
                             <div className="font-bold text-xl uppercase tracking-tight leading-tight">
                                 {mainEvent.fighters.home}

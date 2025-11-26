@@ -39,6 +39,7 @@ export interface NormalizedEvent {
     [bookmakerId: string]: {
       home: number;
       away: number;
+      last_update?: string;
     };
   };
 }

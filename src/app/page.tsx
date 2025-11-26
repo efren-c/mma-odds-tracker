@@ -6,7 +6,8 @@ import { getUpcomingEvents } from '@/services/oddsService';
 import { NormalizedEvent } from '@/types';
 import EventCard from '@/components/EventCard';
 import EventGroupCard from '@/components/EventGroupCard';
-import { Loader2 } from 'lucide-react';
+import { useFavorites } from '@/hooks/useFavorites';
+import { Loader2, Award } from 'lucide-react';
 
 export default function Home() {
     const [events, setEvents] = useState<NormalizedEvent[]>([]);
@@ -14,6 +15,7 @@ export default function Home() {
     const searchParams = useSearchParams();
     const router = useRouter();
     const selectedDate = searchParams.get('date');
+    const { favorites } = useFavorites();
 
     useEffect(() => {
         const fetchEvents = async () => {
@@ -44,6 +46,8 @@ export default function Home() {
         router.push('/');
     };
 
+    const favoriteEvents = events.filter(e => favorites.includes(e.id));
+
     return (
         <main className="min-h-screen bg-black text-white relative overflow-x-hidden">
             {/* Background Images */}
@@ -70,6 +74,21 @@ export default function Home() {
                     </div>
                 ) : (
                     <>
+                        {!selectedDate && favoriteEvents.length > 0 && (
+                            <div className="mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
+                                <h2 className="text-2xl font-anton mb-6 text-yellow-500 uppercase flex items-center gap-2 tracking-wider">
+                                    <Award className="w-6 h-6 fill-yellow-500" />
+                                    My Favorites
+                                </h2>
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                    {favoriteEvents.map((event) => (
+                                        <EventCard key={event.id} event={event} />
+                                    ))}
+                                </div>
+                                <div className="h-px w-full bg-gradient-to-r from-transparent via-zinc-800 to-transparent mt-16" />
+                            </div>
+                        )}
+
                         {selectedDate ? (
                             <div>
                                 <button
